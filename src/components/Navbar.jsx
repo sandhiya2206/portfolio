@@ -15,9 +15,9 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-black/20 border-b border-purple-700/30">
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-5 md:px-8 py-4">
 
-        <h1 className="text-3xl font-bold text-purple-400">
+        <h1 className="text-2xl md:text-3xl font-bold text-purple-400">
           Sandhiya Palani
         </h1>
 
@@ -42,19 +42,20 @@ const Navbar = () => {
         </button>
       </div>
 
-      {open && (
-        <div className="md:hidden bg-[#120722] p-5">
-          {menu.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="block py-3 text-gray-300 hover:text-purple-400"
-            >
-              {item}
-            </a>
-          ))}
-        </div>
-      )}
+     {open && (
+  <div className="md:hidden bg-[#120722] px-5 py-4 border-t border-purple-700/30">
+    {menu.map((item) => (
+      <a
+        key={item}
+        href={`#${item.toLowerCase()}`}
+        onClick={() => setOpen(false)}
+        className="block py-3 text-gray-300 hover:text-purple-400"
+      >
+        {item}
+      </a>
+    ))}
+  </div>
+)}
     </nav>
   );
 };
